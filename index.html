@@ -1,0 +1,4540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CrewAI Interactive Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+font-family:'Inter',sans-serif;
+
+background:
+radial-gradient(circle at top,#18284d,#0b1020 60%);
+
+color:white;
+
+overflow:hidden;
+
+height:100vh;
+
+}
+
+:root{
+
+--primary:#4f8cff;
+--secondary:#7c3aed;
+--bg:#0f172a;
+--card:#182338;
+--card2:#111827;
+--border:rgba(255,255,255,.08);
+--text:#f8fafc;
+--muted:#9ca3af;
+--success:#22c55e;
+--danger:#ef4444;
+
+}
+
+.app{
+
+display:flex;
+height:100vh;
+
+}
+
+/* ===========================
+SIDEBAR
+=========================== */
+
+.sidebar{
+
+width:290px;
+
+background:rgba(10,15,30,.85);
+
+backdrop-filter:blur(18px);
+
+border-right:1px solid rgba(255,255,255,.08);
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+.logo{
+
+padding:35px 30px;
+
+border-bottom:1px solid rgba(255,255,255,.05);
+
+}
+
+.logo h1{
+
+font-size:24px;
+
+font-weight:800;
+
+background:linear-gradient(90deg,#69b3ff,#9b8cff);
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+}
+
+.logo p{
+
+margin-top:8px;
+
+font-size:13px;
+
+color:var(--muted);
+
+line-height:1.6;
+
+}
+
+.progress-wrapper{
+
+padding:25px 30px;
+
+}
+
+.progress-title{
+
+display:flex;
+
+justify-content:space-between;
+
+font-size:13px;
+
+margin-bottom:12px;
+
+color:#d4d4d4;
+
+}
+
+.progress{
+
+height:8px;
+
+background:#222;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.progress-fill{
+
+height:100%;
+
+width:5%;
+
+background:linear-gradient(90deg,#4f8cff,#7c3aed);
+
+transition:.45s;
+
+}
+
+.lessons{
+
+flex:1;
+
+overflow:auto;
+
+padding:15px;
+
+}
+
+.lesson{
+
+padding:14px 18px;
+
+border-radius:12px;
+
+cursor:pointer;
+
+margin-bottom:8px;
+
+transition:.3s;
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+}
+
+.lesson:hover{
+
+background:rgba(255,255,255,.05);
+
+}
+
+.lesson.active{
+
+background:linear-gradient(90deg,#215cff55,#6b21ff33);
+
+border:1px solid rgba(111,166,255,.35);
+
+}
+
+.lesson-number{
+
+width:34px;
+
+height:34px;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:#243248;
+
+font-size:13px;
+
+font-weight:700;
+
+flex-shrink:0;
+
+}
+
+.lesson.active .lesson-number{
+
+background:linear-gradient(135deg,#4f8cff,#7c3aed);
+
+}
+
+.lesson span{
+
+font-size:14px;
+
+}
+
+/* ===================
+CONTENT
+=================== */
+
+.content{
+
+flex:1;
+
+display:flex;
+
+flex-direction:column;
+
+overflow:hidden;
+
+}
+
+.topbar{
+
+height:75px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:0 35px;
+
+border-bottom:1px solid rgba(255,255,255,.05);
+
+background:rgba(255,255,255,.02);
+
+backdrop-filter:blur(10px);
+
+}
+
+.topbar h2{
+
+font-size:20px;
+
+font-weight:700;
+
+}
+
+.nav-btns{
+
+display:flex;
+
+gap:12px;
+
+}
+
+button{
+
+background:linear-gradient(90deg,#4f8cff,#7c3aed);
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:10px;
+
+color:white;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+button:hover{
+
+transform:translateY(-2px);
+
+}
+
+.slider{
+
+flex:1;
+
+display:flex;
+
+transition:.55s cubic-bezier(.2,.8,.2,1);
+
+height:100%;
+
+}
+
+.slide{
+
+min-width:100%;
+
+padding:45px;
+
+overflow-y:auto;
+
+}
+
+.badge{
+
+display:inline-block;
+
+padding:7px 15px;
+
+background:#22345a;
+
+border-radius:30px;
+
+font-size:13px;
+
+margin-bottom:22px;
+
+color:#8cc2ff;
+
+}
+
+.slide h1{
+
+font-size:42px;
+
+margin-bottom:20px;
+
+}
+
+.slide p{
+
+font-size:17px;
+
+line-height:1.9;
+
+color:#c9d3e1;
+
+margin-bottom:25px;
+
+}
+
+/* ==========================
+INFO BOX
+========================== */
+
+.info{
+
+background:rgba(255,255,255,.03);
+
+border:1px solid rgba(255,255,255,.06);
+
+padding:25px;
+
+border-radius:18px;
+
+margin:25px 0;
+
+}
+
+.info h3{
+
+margin-bottom:12px;
+
+font-size:20px;
+
+}
+
+.info p{
+
+margin:0;
+
+font-size:16px;
+
+}
+
+/* ==========================
+DIAGRAM
+========================== */
+
+.diagram{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:20px;
+
+margin:35px 0;
+
+flex-wrap:wrap;
+
+}
+
+.box{
+
+padding:18px 24px;
+
+border-radius:14px;
+
+background:linear-gradient(145deg,#1e3a8a,#312e81);
+
+font-weight:700;
+
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+.arrow{
+
+font-size:28px;
+
+color:#6ba8ff;
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+100%{transform:translateY(0);}
+
+}
+
+/* ======================
+CODE
+====================== */
+
+pre{
+
+background:#08111f;
+
+padding:20px;
+
+border-radius:16px;
+
+overflow:auto;
+
+border:1px solid rgba(255,255,255,.05);
+
+margin-top:25px;
+
+}
+
+code{
+
+font-family:Consolas,monospace;
+
+font-size:15px;
+
+line-height:1.8;
+
+color:#7dd3fc;
+
+}
+
+/* =====================
+PROBLEM CARD
+===================== */
+
+.problem{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:25px;
+
+margin-top:30px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.03);
+
+padding:24px;
+
+border-radius:16px;
+
+border:1px solid rgba(255,255,255,.05);
+
+}
+
+.card h4{
+
+margin-bottom:16px;
+
+font-size:20px;
+
+}
+
+.flow{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+gap:12px;
+
+font-weight:600;
+
+}
+
+.node{
+
+padding:12px 18px;
+
+border-radius:12px;
+
+background:#243248;
+
+}
+
+.red{
+
+background:#581c1c;
+
+}
+
+.green{
+
+background:#14532d;
+
+}
+
+/* =====================
+BOTTOM
+===================== */
+
+.footer-nav{
+
+height:90px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 35px;
+
+border-top:1px solid rgba(255,255,255,.05);
+
+background:rgba(255,255,255,.02);
+
+}
+
+.footer-nav small{
+
+color:#94a3b8;
+
+}
+
+/* ==========
+SCROLL
+=========== */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#30415f;
+
+border-radius:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="sidebar">
+
+<div class="logo">
+
+<h1>CrewAI Academy</h1>
+
+<p>
+Learn CrewAI visually.
+Not documentation.
+Understand WHY every feature exists.
+</p>
+
+</div>
+
+<div class="progress-wrapper">
+
+<div class="progress-title">
+
+<span>Progress</span>
+
+<span id="progressText">1 / 21</span>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-fill" id="progressFill"></div>
+
+</div>
+
+</div>
+
+<div class="lessons" id="lessonList">
+
+<div class="lesson active">
+<div class="lesson-number">1</div>
+<span>Introduction</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">2</div>
+<span>Agent</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">3</div>
+<span>Task</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">4</div>
+<span>Crew</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">5</div>
+<span>Context</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">6</div>
+<span>Tools</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">7</div>
+<span>Memory</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">8</div>
+<span>Knowledge</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">9</div>
+<span>Planning</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">10</div>
+<span>Process Types</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">11</div>
+<span>Custom Tools</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">12</div>
+<span>Guardrails</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">13</div>
+<span>Flow</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">14</div>
+<span>Flow State</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">15</div>
+<span>Flow vs Crew</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">16</div>
+<span>Architecture</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">17</div>
+<span>Project Structure</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">18</div>
+<span>Kickoff &amp; Inputs</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">19</div>
+<span>Full Crew Code</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">20</div>
+<span>Flow + Crew Code</span>
+</div>
+
+<div class="lesson">
+<div class="lesson-number">21</div>
+<span>Cheat Sheet</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="content">
+
+<div class="topbar">
+
+<h2 id="lessonTitle">
+
+Lesson 1 — What is CrewAI?
+
+</h2>
+
+<div class="nav-btns">
+
+<button id="prevBtn">← Previous</button>
+
+<button id="nextBtn">Next →</button>
+
+</div>
+
+</div>
+
+<div class="slider" id="slider">
+
+<!-- =========================
+SLIDE 1
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 1
+
+</div>
+
+<h1>
+
+Why does CrewAI even exist?
+
+</h1>
+
+<p>
+
+Imagine you have only ChatGPT.
+
+You ask it to build an application.
+
+It researches.
+
+Writes code.
+
+Reviews itself.
+
+Creates documentation.
+
+Deploys.
+
+Everything...
+
+with a single prompt.
+
+It works for small tasks.
+
+But what happens when the work becomes large?
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>Without CrewAI</h4>
+
+<div class="flow">
+
+<div class="node">
+
+One LLM
+
+</div>
+
+↓
+
+<div class="node">
+
+Research
+
+</div>
+
+↓
+
+<div class="node">
+
+Coding
+
+</div>
+
+↓
+
+<div class="node">
+
+Testing
+
+</div>
+
+↓
+
+<div class="node red">
+
+Confused
+
+Hallucinations
+
+Mixes responsibilities
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>With CrewAI</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Research Agent
+
+</div>
+
+↓
+
+<div class="node">
+
+Developer Agent
+
+</div>
+
+↓
+
+<div class="node">
+
+Reviewer Agent
+
+</div>
+
+↓
+
+<div class="node green">
+
+Everyone has one job.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Simple Explanation
+
+</h3>
+
+<p>
+
+CrewAI is a framework that allows you to split one big problem into multiple smaller jobs and assign each job to a specialized AI.
+
+Think of it like hiring employees instead of expecting one employee to run an entire company.
+
+</p>
+
+</div>
+
+<div class="diagram">
+
+<div class="box">
+
+User
+
+</div>
+
+<div class="arrow">→</div>
+
+<div class="box">
+
+Crew
+
+</div>
+
+<div class="arrow">→</div>
+
+<div class="box">
+
+Agents
+
+</div>
+
+<div class="arrow">→</div>
+
+<div class="box">
+
+Output
+
+</div>
+
+</div>
+
+<pre><code>
+User
+
+↓
+
+Crew
+
+↓
+
+Research Agent
+Writer Agent
+Reviewer Agent
+
+↓
+
+Final Answer
+</code></pre>
+
+</section>
+
+<!-- =========================
+SLIDE 2
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+LESSON 2
+</div>
+
+<h1>
+What is an Agent?
+</h1>
+
+<p>
+
+Before understanding an Agent...
+
+let's ask a question.
+
+Can AI work by itself?
+
+No.
+
+Someone must tell it
+
+Who it is.
+
+What it should do.
+
+How it should behave.
+
+That's exactly what an Agent is.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>Without Agent</h4>
+
+<div class="flow">
+
+<div class="node">
+
+LLM
+
+</div>
+
+↓
+
+<div class="node">
+
+🤔
+
+Who am I?
+
+</div>
+
+↓
+
+<div class="node red">
+
+No Identity
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>With Agent</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Research Agent
+
+</div>
+
+↓
+
+<div class="node">
+
+Goal
+
+Research AI
+
+</div>
+
+↓
+
+<div class="node">
+
+Uses Search Tool
+
+</div>
+
+↓
+
+<div class="node green">
+
+Specialized AI
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Think Like This
+
+</h3>
+
+<p>
+
+An Agent is simply an employee.
+
+The employee needs
+
+<ul style="margin-top:15px;line-height:2">
+
+<li>✔ Name / Role</li>
+
+<li>✔ Goal</li>
+
+<li>✔ Experience</li>
+
+<li>✔ Brain (LLM)</li>
+
+<li>✔ Tools</li>
+
+</ul>
+
+Without these...
+
+it's just an LLM.
+
+</p>
+
+</div>
+
+<div class="diagram">
+
+<div class="box">
+
+Role
+
+</div>
+
+<div class="arrow">+</div>
+
+<div class="box">
+
+Goal
+
+</div>
+
+<div class="arrow">+</div>
+
+<div class="box">
+
+Backstory
+
+</div>
+
+<div class="arrow">+</div>
+
+<div class="box">
+
+LLM
+
+</div>
+
+<div class="arrow">=</div>
+
+<div class="box">
+
+Agent
+
+</div>
+
+</div>
+
+<pre><code>
+researcher = Agent(
+
+    role="Researcher",
+
+    goal="Find AI information",
+
+    backstory="Expert in AI",
+
+    llm=llm
+
+)
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Real World Example
+
+</h3>
+
+<p>
+
+Imagine building an AI Software Company.
+
+Instead of asking one AI to do everything...
+
+You create
+
+<ul style="margin-top:15px;line-height:2">
+
+<li>Research Agent</li>
+
+<li>Developer Agent</li>
+
+<li>QA Agent</li>
+
+<li>DevOps Agent</li>
+
+<li>Documentation Agent</li>
+
+</ul>
+
+Each Agent becomes an expert.
+
+Exactly like humans.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 3
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 3
+
+</div>
+
+<h1>
+
+What is a Task?
+
+</h1>
+
+<p>
+
+Now we have an Agent.
+
+Great.
+
+But...
+
+The Agent still doesn't know what work to do.
+
+Why?
+
+Because an Agent only knows
+
+WHO it is.
+
+It doesn't know
+
+WHAT to do.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>No Task</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Research Agent
+
+</div>
+
+↓
+
+<div class="node">
+
+🤔
+
+Waiting...
+
+</div>
+
+↓
+
+<div class="node red">
+
+No Work Assigned
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>Task Assigned</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Research Agent
+
+</div>
+
+↓
+
+<div class="node">
+
+Research CrewAI
+
+</div>
+
+↓
+
+<div class="node green">
+
+Starts Working
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Simple Explanation
+
+</h3>
+
+<p>
+
+Task = Work
+
+Agent = Employee
+
+Employee without work...
+
+does nothing.
+
+Task tells the Agent
+
+exactly
+
+what needs to be done.
+
+</p>
+
+</div>
+
+<div class="diagram">
+
+<div class="box">
+
+Agent
+
+</div>
+
+<div class="arrow">+</div>
+
+<div class="box">
+
+Task
+
+</div>
+
+<div class="arrow">=</div>
+
+<div class="box">
+
+Work Starts
+
+</div>
+
+</div>
+
+<pre><code>
+
+research_task = Task(
+
+description="Research CrewAI",
+
+agent=researcher
+
+)
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Interview Tip
+
+</h3>
+
+<p>
+
+Question
+
+What's the difference between Agent and Task?
+
+Answer
+
+Agent defines
+
+WHO does the work.
+
+Task defines
+
+WHAT work should be done.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 4
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 4
+
+</div>
+
+<h1>
+
+Why do we need a Crew?
+
+</h1>
+
+<p>
+
+Now we have
+
+Research Agent
+
+Developer Agent
+
+Writer Agent
+
+Each has a Task.
+
+Question...
+
+Who manages everyone?
+
+Nothing.
+
+They are just independent objects.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>Without Crew</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Research Agent
+
+</div>
+
+<div class="node">
+
+Developer Agent
+
+</div>
+
+<div class="node">
+
+Writer Agent
+
+</div>
+
+<div class="node red">
+
+Nobody Coordinates Them
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>With Crew</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Crew
+
+</div>
+
+↓
+
+<div class="node">
+
+Research
+
+</div>
+
+↓
+
+<div class="node">
+
+Writer
+
+</div>
+
+↓
+
+<div class="node">
+
+Review
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Crew = Team
+
+</h3>
+
+<p>
+
+A Crew groups
+
+Agents
+
++
+
+Tasks
+
+into one workflow.
+
+Without a Crew
+
+you simply have
+
+random Agents sitting in memory.
+
+Crew is responsible for
+
+starting,
+
+coordinating
+
+and completing the work.
+
+</p>
+
+</div>
+
+<div class="diagram">
+
+<div class="box">
+
+Research Agent
+
+</div>
+
+<div class="arrow"></div>
+
+<div class="box">
+
+Writer
+
+</div>
+
+<div class="arrow"></div>
+
+<div class="box">
+
+Reviewer
+
+</div>
+
+<br><br>
+
+<div class="arrow">↓</div>
+
+<div class="box">
+
+Crew
+
+</div>
+
+</div>
+
+<pre><code>
+
+crew = Crew(
+
+agents=[
+
+researcher,
+
+writer,
+
+reviewer
+
+],
+
+tasks=[
+
+research_task,
+
+writing_task,
+
+review_task
+
+]
+
+)
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Now the Big Question...
+
+</h3>
+
+<p>
+
+How does the Writer know
+
+what the Researcher found?
+
+They are different Agents.
+
+Different Tasks.
+
+Different objects.
+
+They don't magically share data.
+
+That is exactly why
+
+Context exists.
+
+👉 Click Next.
+
+</p>
+
+</div>
+
+</section>      
+<!-- =========================
+SLIDE 5
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+LESSON 5
+</div>
+
+<h1>
+Context
+</h1>
+
+<p>
+
+This is probably the first concept where most beginners get confused.
+
+People think
+
+Research Agent
+
+↓
+
+Writer Agent
+
+means the Writer automatically knows everything.
+
+❌ Wrong.
+
+Every Task is isolated.
+
+Every Agent is isolated.
+
+Nothing is shared automatically.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+Without Context
+</h4>
+
+<div class="flow">
+
+<div class="node">
+Research Task
+</div>
+
+↓
+
+<div class="node">
+Research Output
+</div>
+
+↓
+
+<div class="node red">
+
+❌ Disappears
+
+</div>
+
+<br>
+
+<div class="node">
+Writer Task
+</div>
+
+↓
+
+<div class="node red">
+
+"I don't know what to write."
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+With Context
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Research Task
+
+</div>
+
+↓
+
+<div class="node">
+
+Research Output
+
+</div>
+
+↓
+
+<div class="node green">
+
+Passed Forward
+
+</div>
+
+↓
+
+<div class="node">
+
+Writer Task
+
+</div>
+
+↓
+
+<div class="node green">
+
+Uses Previous Output
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Imagine Humans
+
+</h3>
+
+<p>
+
+Research Employee researches for 3 hours.
+
+He writes everything inside a document.
+
+If he never gives that document to the Writer...
+
+How can the Writer continue?
+
+He can't.
+
+Context is simply
+
+handing over that document.
+
+Nothing magical.
+
+</p>
+
+</div>
+
+<div class="diagram">
+
+<div class="box">
+
+Research Task
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+📄 Output
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Writer Task
+
+</div>
+
+</div>
+
+<pre><code>
+
+writing_task = Task(
+
+    ...
+
+    context=[research_task]
+
+)
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Simple Rule
+
+</h3>
+
+<p>
+
+Context = Pass information
+
+between Tasks.
+
+That's all.
+
+It is NOT memory.
+
+It is NOT storage.
+
+It is simply
+
+Task A
+
+↓
+
+Task B
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 6
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 6
+
+</div>
+
+<h1>
+
+Tools
+
+</h1>
+
+<p>
+
+Question.
+
+Can ChatGPT search Google?
+
+No.
+
+Can it call your API?
+
+No.
+
+Can it open your SQL Database?
+
+No.
+
+It needs a Tool.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+
+Without Tool
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Agent
+
+</div>
+
+↓
+
+<div class="node">
+
+LLM
+
+</div>
+
+↓
+
+<div class="node red">
+
+Only knows training data.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+With Tool
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Agent
+
+</div>
+
+↓
+
+<div class="node">
+
+🔍 Google Search
+
+</div>
+
+↓
+
+<div class="node">
+
+Latest Information
+
+</div>
+
+↓
+
+<div class="node green">
+
+Correct Answer
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+What is a Tool?
+
+</h3>
+
+<p>
+
+A Tool allows an Agent
+
+to perform an action.
+
+Think
+
+Google Search
+
+Weather API
+
+Calculator
+
+Database
+
+Python Code
+
+GitHub
+
+Email
+
+Without a Tool,
+
+the Agent can only think.
+
+With a Tool,
+
+the Agent can act.
+
+</p>
+
+</div>
+
+<div class="diagram">
+
+<div class="box">
+
+Agent
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Search Tool
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Google
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Result
+
+</div>
+
+</div>
+
+<pre><code>
+
+researcher = Agent(
+
+tools=[search_tool]
+
+)
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Remember
+
+</h3>
+
+<p>
+
+LLM = Brain
+
+Tool = Hands
+
+The Brain decides
+
+The Tool performs.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 7
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 7
+
+</div>
+
+<h1>
+
+Memory
+
+</h1>
+
+<p>
+
+This is the concept almost everyone misunderstands.
+
+Memory does NOT mean
+
+the AI became smarter.
+
+Memory means
+
+the AI remembers something
+
+from before.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+
+Memory Disabled
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+User
+
+Budget = ₹20L
+
+</div>
+
+↓
+
+<div class="node">
+
+AI Answers
+
+</div>
+
+↓
+
+<div class="node">
+
+Later...
+
+</div>
+
+↓
+
+<div class="node red">
+
+"What's my budget?"
+
+↓
+
+"I don't know."
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+Memory Enabled
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Budget = ₹20L
+
+</div>
+
+↓
+
+<div class="node">
+
+💾 Stored
+
+</div>
+
+↓
+
+<div class="node">
+
+Later...
+
+</div>
+
+↓
+
+<div class="node green">
+
+Budget = ₹20L
+
+Remembered
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Simple Explanation
+
+</h3>
+
+<p>
+
+Memory is like a notebook.
+
+Every important thing
+
+gets written inside it.
+
+Later
+
+before answering,
+
+the Agent looks into that notebook.
+
+If useful,
+
+it uses that information.
+
+</p>
+
+</div>
+
+<div class="diagram">
+
+<div class="box">
+
+User
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Memory
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Agent
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Answer
+
+</div>
+
+</div>
+
+<pre><code>
+
+crew = Crew(
+
+memory=True
+
+)
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+IMPORTANT
+
+</h3>
+
+<p>
+
+Context
+
+passes information
+
+between Tasks.
+
+Memory
+
+stores useful information
+
+for future use.
+
+Very different.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 8
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 8
+
+</div>
+
+<h1>
+
+Knowledge
+
+</h1>
+
+<p>
+
+Knowledge is NOT Memory.
+
+Let's understand why.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+
+Without Knowledge
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Company Policy.pdf
+
+</div>
+
+↓
+
+<div class="node">
+
+Agent
+
+</div>
+
+↓
+
+<div class="node red">
+
+"I've never seen this document."
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+With Knowledge
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Company Policy.pdf
+
+</div>
+
+↓
+
+<div class="node">
+
+Knowledge Base
+
+</div>
+
+↓
+
+<div class="node">
+
+Relevant Paragraph
+
+</div>
+
+↓
+
+<div class="node green">
+
+Correct Answer
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+The Easiest Way To Understand It
+
+</h3>
+
+<p>
+
+Imagine you're giving an exam.
+
+Memory
+
+is what you remember.
+
+Knowledge
+
+is the textbook sitting beside you.
+
+Whenever needed,
+
+you open the book,
+
+read one page,
+
+answer,
+
+then close it.
+
+The book isn't stored inside your brain.
+
+You simply consult it.
+
+That is exactly what Knowledge does.
+
+</p>
+
+</div>
+
+<div class="diagram">
+
+<div class="box">
+
+Question
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Knowledge
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+Relevant Chunk
+
+</div>
+
+<div class="arrow">
+
+↓
+
+</div>
+
+<div class="box">
+
+LLM
+
+</div>
+
+</div>
+
+<pre><code>
+
+researcher = Agent(
+
+knowledge_sources=[knowledge]
+
+)
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Difference
+
+</h3>
+
+<p>
+
+Memory
+
+= Previous conversations.
+
+Knowledge
+
+= External documents.
+
+Memory answers
+
+"What happened before?"
+
+Knowledge answers
+
+"What does the document say?"
+
+</p>
+
+</div>
+
+</section>
+<!-- =========================
+SLIDE 9
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+LESSON 9
+</div>
+
+<h1>
+Planning
+</h1>
+
+<p>
+
+Let's imagine your manager walks into the office and says:
+
+<b>"Build me Amazon."</b>
+
+Would you immediately start coding?
+
+Of course not.
+
+You first think.
+
+Requirements.
+
+Architecture.
+
+Database.
+
+API.
+
+Frontend.
+
+Testing.
+
+Deployment.
+
+That thinking phase is called <b>Planning</b>.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+Without Planning
+</h4>
+
+<div class="flow">
+
+<div class="node">
+Client Request
+</div>
+
+↓
+
+<div class="node">
+Developer Starts Coding
+</div>
+
+↓
+
+<div class="node">
+Needs Database
+
+Oops...
+
+</div>
+
+↓
+
+<div class="node red">
+
+Everything becomes messy
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+With Planning
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Client Request
+
+</div>
+
+↓
+
+<div class="node">
+
+Requirements
+
+</div>
+
+↓
+
+<div class="node">
+
+Architecture
+
+</div>
+
+↓
+
+<div class="node">
+
+Development
+
+</div>
+
+↓
+
+<div class="node green">
+
+Everything organized
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Simple Explanation
+
+</h3>
+
+<p>
+
+Planning means
+
+Before anyone starts working...
+
+CrewAI spends some time thinking
+
+"What is the best order to solve this?"
+
+It is like creating a roadmap.
+
+</p>
+
+</div>
+
+<pre><code>
+
+crew = Crew(
+
+planning=True
+
+)
+
+</code></pre>
+
+</section>
+
+<!-- =========================
+SLIDE 10
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 10
+
+</div>
+
+<h1>
+
+Sequential vs Hierarchical
+
+</h1>
+
+<p>
+
+This is one of the most asked interview questions.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+
+Sequential
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Research
+
+</div>
+
+↓
+
+<div class="node">
+
+Write
+
+</div>
+
+↓
+
+<div class="node">
+
+Review
+
+</div>
+
+↓
+
+<div class="node green">
+
+Fixed Order
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+Hierarchical
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Manager
+
+</div>
+
+↙ ↓ ↘
+
+<div class="node">
+
+Research
+
+</div>
+
+<div class="node">
+
+Writer
+
+</div>
+
+<div class="node">
+
+Reviewer
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Simple Explanation
+
+</h3>
+
+<p>
+
+Sequential
+
+You already know the order.
+
+Hierarchical
+
+The Manager decides the order.
+
+Exactly like a real company.
+
+</p>
+
+</div>
+
+<pre><code>
+
+process=Process.sequential
+
+</code></pre>
+
+<br>
+
+<pre><code>
+
+process=Process.hierarchical
+
+manager_agent=manager
+
+</code></pre>
+
+</section>
+
+<!-- =========================
+SLIDE 11
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 11
+
+</div>
+
+<h1>
+
+Custom Tools
+
+</h1>
+
+<p>
+
+Built-in tools are great.
+
+But what if your company needs something unique?
+
+Example
+
+Read Employee Database
+
+Call Internal API
+
+Check Jira Tickets
+
+Read SAP
+
+CrewAI doesn't know these.
+
+So...
+
+you build your own Tool.
+
+</p>
+
+<div class="diagram">
+
+<div class="box">
+
+Agent
+
+</div>
+
+↓
+
+<div class="box">
+
+Your Python Function
+
+</div>
+
+↓
+
+<div class="box">
+
+Company API
+
+</div>
+
+↓
+
+<div class="box">
+
+Result
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Simple Explanation
+
+</h3>
+
+<p>
+
+A Custom Tool is just a Python function
+
+wrapped in a format
+
+CrewAI understands.
+
+Nothing more.
+
+</p>
+
+</div>
+
+<pre><code>
+
+class WeatherTool(BaseTool):
+
+    def _run(self, city):
+
+        ...
+
+</code></pre>
+
+</section>
+
+<!-- =========================
+SLIDE 12
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 12
+
+</div>
+
+<h1>
+
+Guardrails
+
+</h1>
+
+<p>
+
+Imagine asking AI
+
+to return JSON.
+
+Instead it writes
+
+three paragraphs.
+
+Your application crashes.
+
+Guardrails prevent that.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+
+Without Guardrails
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+LLM
+
+</div>
+
+↓
+
+<div class="node red">
+
+Random Output
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+With Guardrails
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+LLM
+
+</div>
+
+↓
+
+<div class="node">
+
+Validation
+
+</div>
+
+↓
+
+<div class="node green">
+
+Correct Format
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<pre><code>
+
+output_pydantic=ResearchOutput
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Think Like This
+
+</h3>
+
+<p>
+
+Guardrails are quality checks.
+
+Just because AI answered
+
+doesn't mean
+
+the answer is usable.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 13
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 13
+
+</div>
+
+<h1>
+
+Flow
+
+</h1>
+
+<p>
+
+Until now
+
+CrewAI has only done AI work.
+
+But...
+
+Who controls
+
+the entire application?
+
+Flow.
+
+</p>
+
+<div class="diagram">
+
+<div class="box">
+
+Receive Request
+
+</div>
+
+↓
+
+<div class="box">
+
+Validate
+
+</div>
+
+↓
+
+<div class="box">
+
+Router
+
+</div>
+
+↙ ↓ ↘
+
+<div class="box">
+
+Research
+
+</div>
+
+<div class="box">
+
+Summary
+
+</div>
+
+<div class="box">
+
+Reject
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Flow is NOT AI.
+
+</h3>
+
+<p>
+
+Flow controls
+
+when things happen.
+
+Crew performs
+
+AI work.
+
+</p>
+
+</div>
+
+<pre><code>
+
+@start()
+
+@listen()
+
+@router()
+
+</code></pre>
+
+</section>
+
+<!-- =========================
+SLIDE 14
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 14
+
+</div>
+
+<h1>
+
+Flow State
+
+</h1>
+
+<p>
+
+How do different Flow functions
+
+share information?
+
+Using
+
+<b>self.state</b>
+
+</p>
+
+<div class="diagram">
+
+<div class="box">
+
+Start()
+
+</div>
+
+↓
+
+<div class="box">
+
+self.state["topic"]
+
+</div>
+
+↓
+
+<div class="box">
+
+Listen()
+
+</div>
+
+↓
+
+<div class="box">
+
+Uses Same Data
+
+</div>
+
+</div>
+
+<pre><code>
+
+self.state["topic"]="CrewAI"
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Simple Explanation
+
+</h3>
+
+<p>
+
+State is a shared notebook
+
+used by the entire Flow.
+
+Every function
+
+can read it.
+
+Every function
+
+can update it.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 15
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 15
+
+</div>
+
+<h1>
+
+Flow vs Crew
+
+</h1>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+
+Flow
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Application Logic
+
+</div>
+
+↓
+
+<div class="node">
+
+Conditions
+
+</div>
+
+↓
+
+<div class="node">
+
+Routing
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+Crew
+
+</h4>
+
+<div class="flow">
+
+<div class="node">
+
+Research
+
+</div>
+
+↓
+
+<div class="node">
+
+Write
+
+</div>
+
+↓
+
+<div class="node">
+
+Review
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Golden Rule
+
+</h3>
+
+<p>
+
+Flow controls
+
+the application.
+
+Crew controls
+
+the AI workers.
+
+Never confuse them.
+
+</p>
+
+</div>
+
+</section>
+<!-- =========================
+SLIDE 16
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+LESSON 16
+</div>
+
+<h1>
+Complete Architecture
+</h1>
+
+<p>
+
+Now that you've learned every concept,
+
+let's combine everything into one picture.
+
+If you understand this slide,
+
+you understand CrewAI.
+
+</p>
+
+<div class="diagram" style="flex-direction:column;gap:12px;">
+
+<div class="box">User</div>
+
+<div class="arrow">↓</div>
+
+<div class="box">Flow</div>
+
+<div class="arrow">↓</div>
+
+<div class="box">Crew</div>
+
+<div class="arrow">↓</div>
+
+<div class="box">Tasks</div>
+
+<div class="arrow">↓</div>
+
+<div class="box">Agents</div>
+
+<div class="arrow">↓</div>
+
+<div class="box">Tools + Knowledge</div>
+
+<div class="arrow">↓</div>
+
+<div class="box">LLM</div>
+
+<div class="arrow">↓</div>
+
+<div class="box">Output</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+How it works
+
+</h3>
+
+<p>
+
+The Flow receives a request.
+
+↓
+
+The Flow decides which Crew should run.
+
+↓
+
+The Crew assigns Tasks.
+
+↓
+
+Agents perform those Tasks.
+
+↓
+
+Agents use Tools or Knowledge if needed.
+
+↓
+
+The LLM generates an answer.
+
+↓
+
+The result is returned.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 17
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+LESSON 17
+
+</div>
+
+<h1>
+
+Recommended Project Structure
+
+</h1>
+
+<p>
+
+Never put everything in main.py.
+
+Organize your project.
+
+Future you will thank you.
+
+</p>
+
+<pre><code>
+
+project/
+
+│
+
+├── main.py
+
+├── agents/
+
+├── tasks/
+
+├── crews/
+
+├── flows/
+
+├── tools/
+
+├── knowledge/
+
+├── outputs/
+
+├── config/
+
+└── tests/
+
+</code></pre>
+
+<div class="info">
+
+<h3>
+
+Responsibility
+
+</h3>
+
+<p>
+
+Agents
+
+↓
+
+WHO works
+
+<br><br>
+
+Tasks
+
+↓
+
+WHAT work is done
+
+<br><br>
+
+Crew
+
+↓
+
+WHO works together
+
+<br><br>
+
+Flow
+
+↓
+
+WHEN everything happens
+
+<br><br>
+
+Tools
+
+↓
+
+External Actions
+
+<br><br>
+
+Knowledge
+
+↓
+
+External Information
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 18  (NEW)
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+LESSON 18
+</div>
+
+<h1>
+Running the Crew — kickoff &amp; inputs
+</h1>
+
+<p>
+
+You built Agents.
+
+You built Tasks.
+
+You built a Crew.
+
+But nothing has actually run yet.
+
+A Crew is just a plan sitting in memory
+
+until you press the start button.
+
+That button is <b>.kickoff()</b>.
+
+</p>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+Just Defined
+</h4>
+
+<div class="flow">
+
+<div class="node">
+crew = Crew(...)
+</div>
+
+↓
+
+<div class="node red">
+
+Nothing happens
+
+It only exists
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+Kicked Off
+</h4>
+
+<div class="flow">
+
+<div class="node">
+crew.kickoff()
+</div>
+
+↓
+
+<div class="node">
+Agents start working
+</div>
+
+↓
+
+<div class="node green">
+Final result returned
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+Inputs — sending data into the Crew
+</h3>
+
+<p>
+
+You don't hard-code the topic inside a Task.
+
+You leave a placeholder like <b>{topic}</b>
+
+and fill it at runtime through <b>inputs</b>.
+
+The same Crew can now research anything
+
+without changing a single line of code.
+
+</p>
+
+</div>
+
+<pre><code>
+# Task uses a placeholder
+research_task = Task(
+    description="Research {topic} in depth",
+    expected_output="A detailed report on {topic}",
+    agent=researcher
+)
+
+# Fill the placeholder when you run it
+result = crew.kickoff(
+    inputs={"topic": "CrewAI"}
+)
+
+print(result)          # final answer
+print(result.raw)      # plain text
+</code></pre>
+
+<div class="info">
+
+<h3>
+Three things kickoff gives you
+</h3>
+
+<p>
+
+<b>result.raw</b> &nbsp;→ the final text output
+
+<br><br>
+
+<b>result.tasks_output</b> &nbsp;→ what each Task produced
+
+<br><br>
+
+<b>result.token_usage</b> &nbsp;→ how many tokens were spent
+
+<br><br>
+
+Tip: add <b>output_file="report.md"</b> to a Task
+
+and CrewAI saves the result to disk automatically.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 19  (NEW)
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+LESSON 19
+</div>
+
+<h1>
+Full Crew Code — everything connected
+</h1>
+
+<p>
+
+This is the moment everything clicks.
+
+Below is ONE complete file.
+
+Every concept you learned is in here:
+
+Agent, Task, Tools, Context, Memory, kickoff and inputs.
+
+Read it top to bottom like a story.
+
+</p>
+
+<pre><code>
+from crewai import Agent, Task, Crew, Process
+from crewai_tools import SerperDevTool
+
+# 1. A TOOL  (hands — lets the agent act)
+search_tool = SerperDevTool()
+
+# 2. AGENTS  (who does the work)
+researcher = Agent(
+    role="Senior Researcher",
+    goal="Find accurate, up-to-date info about {topic}",
+    backstory="You dig through sources and never guess.",
+    tools=[search_tool],
+    verbose=True
+)
+
+writer = Agent(
+    role="Tech Writer",
+    goal="Turn research into a clear article",
+    backstory="You explain hard things simply.",
+    verbose=True
+)
+
+# 3. TASKS  (what work is done)
+research_task = Task(
+    description="Research {topic} and list key points",
+    expected_output="5 bullet points with facts",
+    agent=researcher
+)
+
+writing_task = Task(
+    description="Write a short article about {topic}",
+    expected_output="A 3-paragraph article",
+    agent=writer,
+    context=[research_task],      # &lt;-- CONTEXT: reuse research
+    output_file="article.md"
+)
+
+# 4. CREW  (the team + memory)
+crew = Crew(
+    agents=[researcher, writer],
+    tasks=[research_task, writing_task],
+    process=Process.sequential,
+    memory=True,                  # &lt;-- remembers across runs
+    verbose=True
+)
+
+# 5. RUN IT  (kickoff + inputs)
+result = crew.kickoff(inputs={"topic": "CrewAI"})
+print(result.raw)
+</code></pre>
+
+<div class="info">
+
+<h3>
+Trace the flow in your head
+</h3>
+
+<p>
+
+search_tool gives the researcher hands.
+
+↓
+
+researcher + research_task = facts are gathered.
+
+↓
+
+context=[research_task] hands those facts to the writer.
+
+↓
+
+writer + writing_task = an article is written and saved.
+
+↓
+
+memory=True lets the next run remember this one.
+
+↓
+
+kickoff(inputs=...) starts the whole machine.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 20  (NEW)  — THE GRAND COMBINATION
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+LESSON 20
+</div>
+
+<h1>
+Full Flow + Crew — the complete app
+</h1>
+
+<p>
+
+This is the final boss. 🐉
+
+A Crew does the AI work.
+
+A Flow decides <b>when</b> and <b>which</b> Crew runs,
+
+remembers state, and routes decisions.
+
+Here they are combined into one real application.
+
+</p>
+
+<div class="diagram" style="flex-direction:column;gap:10px;">
+
+<div class="box">@start → get topic</div>
+<div class="arrow">↓</div>
+<div class="box">@router → is it valid?</div>
+<div class="arrow">↙ &nbsp; ↘</div>
+
+<div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;">
+<div class="box green">@listen "ok" → run Crew</div>
+<div class="box red">@listen "bad" → reject</div>
+</div>
+
+</div>
+
+<pre><code>
+from crewai import Agent, Task, Crew
+from crewai.flow.flow import Flow, start, listen, router
+from pydantic import BaseModel
+
+# ---- shared memory for the whole Flow ----
+class MyState(BaseModel):
+    topic: str = ""
+    valid: bool = False
+    article: str = ""
+
+# ---- a normal Crew (from Lesson 19) ----
+def build_crew():
+    writer = Agent(
+        role="Writer",
+        goal="Write about {topic}",
+        backstory="You write clearly."
+    )
+    task = Task(
+        description="Write an article about {topic}",
+        expected_output="A short article",
+        agent=writer
+    )
+    return Crew(agents=[writer], tasks=[task])
+
+# ---- the FLOW orchestrates everything ----
+class ArticleFlow(Flow[MyState]):
+
+    @start()
+    def get_topic(self):
+        self.state.topic = "CrewAI"      # save to state
+
+    @router(get_topic)
+    def check(self):
+        # decide the path
+        if len(self.state.topic) &gt; 2:
+            self.state.valid = True
+            return "ok"
+        return "bad"
+
+    @listen("ok")
+    def run_crew(self):
+        crew = build_crew()
+        result = crew.kickoff(
+            inputs={"topic": self.state.topic}
+        )
+        self.state.article = result.raw   # save result
+        return self.state.article
+
+    @listen("bad")
+    def reject(self):
+        return "Topic was invalid. Nothing was written."
+
+# ---- run the whole application ----
+flow = ArticleFlow()
+final = flow.kickoff()
+print(final)
+</code></pre>
+
+<div class="info">
+
+<h3>
+Why this is the whole picture
+</h3>
+
+<p>
+
+<b>@start</b> puts the topic into shared <b>self.state</b>.
+
+↓
+
+<b>@router</b> looks at the state and picks a path: "ok" or "bad".
+
+↓
+
+<b>@listen("ok")</b> runs the <b>Crew</b> — the AI actually works here.
+
+↓
+
+<b>@listen("bad")</b> handles the failure path — no AI wasted.
+
+↓
+
+The result is saved back into state and returned.
+
+<br><br>
+
+Flow = the brain of the app.
+
+Crew = the workers it calls when needed.
+
+That is a production CrewAI system.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+SLIDE 21
+========================= -->
+
+<section class="slide">
+
+<div class="badge">
+
+FINAL
+
+</div>
+
+<h1>
+
+CrewAI Cheat Sheet
+
+</h1>
+
+<div class="problem">
+
+<div class="card">
+
+<h4>
+
+Remember This
+
+</h4>
+
+<ul style="line-height:2.3;padding-left:20px;">
+
+<li>Agent = Employee</li>
+
+<li>Task = Work</li>
+
+<li>Crew = Team</li>
+
+<li>Flow = Company SOP</li>
+
+<li>Tool = Action</li>
+
+<li>Knowledge = Textbook</li>
+
+<li>Memory = Notebook</li>
+
+<li>Planning = Think First</li>
+
+<li>Context = Pass Previous Output</li>
+
+<li>Guardrails = Validation</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+Interview Answers
+
+</h4>
+
+<ul style="line-height:2.2;padding-left:20px;">
+
+<li>Agent → Who</li>
+
+<li>Task → What</li>
+
+<li>Crew → Team</li>
+
+<li>Flow → Orchestration</li>
+
+<li>Knowledge ≠ Memory</li>
+
+<li>Tools perform actions</li>
+
+<li>Knowledge provides information</li>
+
+<li>Context passes task output</li>
+
+<li>Planning creates execution strategy</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h3>
+
+Congratulations 🎉
+
+</h3>
+
+<p>
+
+You now understand the complete mental model of CrewAI.
+
+The next step isn't learning more APIs.
+
+It's building projects.
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<div class="footer-nav">
+
+<small>
+
+← Use Arrow Keys or Buttons to Navigate
+
+</small>
+
+<div>
+
+<button id="prevBottom">
+
+← Previous
+
+</button>
+
+<button id="nextBottom">
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const slider=document.getElementById("slider");
+
+const lessons=document.querySelectorAll(".lesson");
+
+const title=document.getElementById("lessonTitle");
+
+const progress=document.getElementById("progressFill");
+
+const progressText=document.getElementById("progressText");
+
+const titles=[
+
+"What is CrewAI?",
+
+"Agent",
+
+"Task",
+
+"Crew",
+
+"Context",
+
+"Tools",
+
+"Memory",
+
+"Knowledge",
+
+"Planning",
+
+"Sequential vs Hierarchical",
+
+"Custom Tools",
+
+"Guardrails",
+
+"Flow",
+
+"Flow State",
+
+"Flow vs Crew",
+
+"Architecture",
+
+"Project Structure",
+
+"Kickoff & Inputs",
+
+"Full Crew Code",
+
+"Full Flow + Crew Code",
+
+"Cheat Sheet"
+
+];
+
+// total number of slides — derived automatically so adding
+// a new <section class="slide"> just works, no numbers to update.
+const total=document.querySelectorAll(".slide").length;
+const last=total-1;
+
+let current=0;
+
+function update(){
+
+slider.style.transform=`translateX(-${current*100}%)`;
+
+lessons.forEach((l,i)=>{
+
+l.classList.toggle("active",i===current);
+
+});
+
+title.innerText=`Lesson ${current+1} — ${titles[current]}`;
+
+progress.style.width=((current+1)/total*100)+"%";
+
+progressText.innerText=`${current+1} / ${total}`;
+
+}
+
+document.getElementById("nextBtn").onclick=()=>{
+
+if(current<last){
+
+current++;
+
+update();
+
+}
+
+};
+
+document.getElementById("prevBtn").onclick=()=>{
+
+if(current>0){
+
+current--;
+
+update();
+
+}
+
+};
+
+document.getElementById("nextBottom").onclick=()=>{
+
+if(current<last){
+
+current++;
+
+update();
+
+}
+
+};
+
+document.getElementById("prevBottom").onclick=()=>{
+
+if(current>0){
+
+current--;
+
+update();
+
+}
+
+};
+
+lessons.forEach((lesson,index)=>{
+
+lesson.onclick=()=>{
+
+current=index;
+
+update();
+
+};
+
+});
+
+window.addEventListener("keydown",(e)=>{
+
+if(e.key==="ArrowRight"){
+
+if(current<last){
+
+current++;
+
+update();
+
+}
+
+}
+
+if(e.key==="ArrowLeft"){
+
+if(current>0){
+
+current--;
+
+update();
+
+}
+
+}
+
+});
+
+update();
+
+</script>
+
+</body>
+
+</html>
